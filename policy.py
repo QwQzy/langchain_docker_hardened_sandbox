@@ -8,8 +8,8 @@ from typing import Mapping, Sequence
 
 from langchain.agents.middleware.shell_tool import DockerExecutionPolicy
 
-from hardened_docker_sandbox.seccomp import SeccompProfileRegistry
-from hardened_docker_sandbox.spec import HardenedContainerSpec, VolumeMount, _parse_bytes
+from .seccomp import SeccompProfileRegistry
+from .spec import HardenedContainerSpec, VolumeMount, _parse_bytes
 
 
 @dataclass

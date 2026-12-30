@@ -6,7 +6,7 @@ from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from typing import Mapping
 
-from hardened_docker_sandbox.seccomp import (
+from .seccomp import (
     ResolvedSeccompProfile,
     SeccompFallbackPolicy,
     SeccompProfileRef,

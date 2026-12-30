@@ -21,8 +21,8 @@ from deepagents.backends.protocol import (
 )
 from deepagents.backends.sandbox import MAX_OUTPUT_BYTES, BaseSandbox
 
-from hardened_docker_sandbox.seccomp import ResolvedSeccompProfile, SeccompProfileRegistry
-from hardened_docker_sandbox.spec import HardenedContainerSpec
+from .seccomp import ResolvedSeccompProfile, SeccompProfileRegistry
+from .spec import HardenedContainerSpec
 
 logger = logging.getLogger(__name__)
 

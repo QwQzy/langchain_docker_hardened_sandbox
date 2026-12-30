@@ -1,4 +1,4 @@
-# langchain-docker-hardened-sandbox
+# langchain_docker_hardened_sandbox
 
 > **非官方项目声明 / Unofficial Project Notice**
 >
@@ -6,7 +6,7 @@
 
 默认收紧的 Docker 加固沙箱后端，实现了 LangChain DeepAgents 的 `SandboxBackendProtocol`（继承自 `BaseSandbox`），并提供对应 LangChain `ShellToolMiddleware` 的默认安全 `HardenedDockerExecutionPolicy`。
 
-- 仓库地址：`https://github.com/QwQzy/langchain-docker-hardened-sandbox`
+- 仓库地址：`https://github.com/QwQzy/langchain_docker_hardened_sandbox`
 
 ## 设计原则
 
@@ -47,7 +47,7 @@
 克隆到名为 `hardened_docker_sandbox` 的包目录下，并将父目录加入 `PYTHONPATH`：
 
 ```bash
-git clone https://github.com/QwQzy/langchain-docker-hardened-sandbox.git hardened_docker_sandbox
+git clone https://github.com/QwQzy/langchain_docker_hardened_sandbox.git
 export PYTHONPATH="$(pwd):$PYTHONPATH"
 ```
 
@@ -59,7 +59,7 @@ export PYTHONPATH="$(pwd):$PYTHONPATH"
 
 ```python
 from deepagents import create_deep_agent
-from hardened_docker_sandbox import HardenedContainerSpec, HardenedDockerSandbox
+from langchain_docker_hardened_sandbox import HardenedContainerSpec, HardenedDockerSandbox
 
 spec = HardenedContainerSpec.for_coding_agent(
     image="python:3.12-slim",
@@ -77,7 +77,7 @@ with HardenedDockerSandbox(spec=spec) as backend:
 ### 2. 受控出网：internal 网络 + 出口代理（凭据外置）
 
 ```python
-from hardened_docker_sandbox import (
+from langchain_docker_hardened_sandbox import (
     HardenedContainerSpec,
     HardenedDockerSandbox,
     NetworkConfig,
@@ -101,7 +101,7 @@ with HardenedDockerSandbox(spec=spec) as backend:
 ### 3. 刷题 / 计算型代码执行预设（stdin 注入，不落盘）
 
 ```python
-from hardened_docker_sandbox import HardenedContainerSpec, HardenedDockerSandbox
+from langchain_docker_hardened_sandbox import HardenedContainerSpec, HardenedDockerSandbox
 
 spec = HardenedContainerSpec.for_code_judge(image="python:3.11-slim")
 
@@ -113,7 +113,7 @@ with HardenedDockerSandbox(spec=spec) as backend:
 ### 4. seccomp 版本化与漂移 fallback
 
 ```python
-from hardened_docker_sandbox import (
+from langchain_docker_hardened_sandbox import (
     HardenedContainerSpec,
     SeccompFallbackPolicy,
     SeccompProfileRef,
@@ -133,7 +133,7 @@ spec = HardenedContainerSpec.for_code_judge(seccomp=seccomp_ref)
 
 ```python
 from langchain.agents.middleware import ShellToolMiddleware
-from hardened_docker_sandbox import (
+from langchain_docker_hardened_sandbox import (
     HardenedContainerSpec,
     HardenedDockerExecutionPolicy,
 )

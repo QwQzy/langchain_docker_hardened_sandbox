@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-from hardened_docker_sandbox.backend import (
+from .backend import (
     CommandResult,
     CommandRunner,
     HardenedDockerSandbox,
     SubprocessCommandRunner,
 )
-from hardened_docker_sandbox.policy import HardenedDockerExecutionPolicy
-from hardened_docker_sandbox.seccomp import (
+from .policy import HardenedDockerExecutionPolicy
+from .seccomp import (
     BUILTIN_PROFILES_DIR,
     ResolvedSeccompProfile,
     SeccompFallbackPolicy,
@@ -15,7 +15,7 @@ from hardened_docker_sandbox.seccomp import (
     SeccompProfileRegistry,
     validate_seccomp_payload,
 )
-from hardened_docker_sandbox.spec import (
+from .spec import (
     HardenedContainerSpec,
     LifecycleScope,
     NetworkConfig,
